@@ -1,6 +1,11 @@
-From node:20-apline
+FROM node:20-alpine
+
 WORKDIR /app
+
 COPY package*.json ./
+
 RUN npm ci --omit=dev
+
 COPY . .
+
 CMD ["node", "src/index.js"]
